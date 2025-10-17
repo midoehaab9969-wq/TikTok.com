@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TikTok Coins - Wallet</title>
+<style>
+:root{--bg:#0f0f0f;--card:#111;--muted:#9aa0a6;--accent1:#ff2d55;--accent2:#ff6b81;--success:#22c55e;--text:#E6E6E6}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif}
+.app{max-width:980px;margin:20px auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:24px;margin:0;}
+.wallet-box{background:#111;padding:6px 12px;border-radius:8px;font-size:18px;font-weight:700;}
+.content{display:flex;gap:18px;margin-top:18px}
+.left{flex:1}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px}
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.pack{background:#0b0b0b;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.pack .coins{font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
+.pack .price{color:var(--muted);margin-top:6px;min-width:60px;text-align:left}
+.acct-input{width:100%;padding:10px;border-radius:10px;background:#0b0b0b;border:1px solid rgba(255,255,255,0.02);color:var(--text);margin-top:8px}
+.coin-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,#ffd966,#ffb84d);color:#fff;font-weight:700;font-size:12px;font-family:sans-serif;line-height:1;text-align:center} 
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#0f0f0f;font-weight:700;border:none;cursor:pointer;margin-top:8px;width:100%}
+.buy-now{background:linear-gradient(90deg,#ff2d55,#ff6b81);color:#fff;}
+.muted{color:var(--muted);font-size:13px}
+.payment-methods{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pm{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#0b0b0b;border:1px solid rgba(255,255,255,0.03);justify-content:flex-end}
+.pm img{width:34px;height:22px;object-fit:cover}
+.method-radio{width:18px;height:18px;border-radius:50%;border:2px solid #333;display:inline-block;margin-left:8px;vertical-align:middle;cursor:pointer}
+.method-radio.checked{border-color:var(--accent1);background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+.overlay{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:9999}
+.overlay.active{display:flex}
+.loader{width:84px;height:84px;border-radius:50%;border:10px solid rgba(255,255,255,0.05);border-top-color:var(--accent1);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-box{background:rgba(0,0,0,0.7);padding:18px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.big-circle{width:160px;height:160px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;font-size:72px;color:#fff}
+.selected-pack-box{margin-top:12px;padding:10px;background:#111;border-radius:8px;text-align:center;font-weight:700;height:46px;display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>TikTok Coins</h1>
+    <div class="wallet-box">Wallet: 928.037.000</div>
+  </header>
+
+  <div class="content">
+    <div class="left">
+      <div class="card">
+        <div class="muted">أدخل حساب تيك توك لإرسال العملات إليه</div>
+        <input class="acct-input" id="recipient" placeholder="@username أو id الحساب">
+
+        <div class="packs">
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>10,000</span></div><div class="price">100$</div></div>
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>20,000</span></div><div class="price">200$</div></div>
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>40,000</span></div><div class="price">400$</div></div>
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>60,000</span></div><div class="price">600$</div></div>
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>80,000</span></div><div class="price">800$</div></div>
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>100,000</span></div><div class="price">1000$</div></div>
+          <div class="pack"><div class="coins"><span class="coin-icon">♪</span><span>200,000</span></div><div class="price">2000$</div></div>
+        </div>
+
+        <div class="selected-pack-box" id="selectedBox"></div>
+
+        <div style="margin-top:12px" class="muted">اختر وسيلة الدفع</div>
+        <div class="payment-methods" id="methods">
+          <div class="pm"><div class="method-radio" data-val="visa"></div>4578 **** **** **** <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa"></div>
+          <div class="pm"><div class="method-radio" data-val="master"></div>5155 **** **** **** <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="MasterCard"></div>
+          <div class="pm"><div class="method-radio" data-val="paypal"></div>PayPal Sheikh_nahyan323.com <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal"></div>
+        </div>
+
+        <button class="btn buy-now" id="payNow">Buy now</button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="processing">
+  <div class="success-box"><div class="loader"></div><div class="muted">Processing...</div></div>
+</div>
+
+<div class="overlay" id="paid">
+  <div class="success-box">
+    <div class="big-circle">✔️</div>
+    <div class="muted" id="paidText">Payment is successful<br>recharged coins.<br>Recharged will be completed within 24 hour.</div>
+    <button class="btn" onclick="document.getElementById('paid').classList.remove('active')">Done</button>
+  </div>
+</div>
+
+<script>
+const packs = document.querySelectorAll('.pack');
+const selectedBox = document.getElementById('selectedBox');
+let selectedPack = {coins:10000, price:100, desc:'10,000 Coins'};
+
+packs.forEach(p=>{
+  p.addEventListener('click', ()=>{
+    packs.forEach(x=>x.style.outline='');
+    p.style.outline='2px solid rgba(255,255,255,0.06)';
+    const coinsText = p.querySelector('.coins span:nth-child(2)').textContent;
+    const priceText = p.querySelector('.price').textContent;
+    selectedPack.coins = Number(coinsText.replace(/,/g,''));
+    selectedPack.price = Number(priceText.replace('$',''));
+    selectedPack.desc = coinsText + ' Coins';
+    selectedBox.textContent = selectedPack.desc;
+  });
+});
+
+const radios = document.querySelectorAll('.method-radio');
+let selectedMethod = null;
+radios.forEach(r=> r.addEventListener('click', ()=>{
+  radios.forEach(x=>x.classList.remove('checked'));
+  r.classList.add('checked');
+  selectedMethod = r.dataset.val;
+}));
+
+document.getElementById('payNow').addEventListener('click', ()=>{
+  const recipient = document.getElementById('recipient').value.trim();
+  if(!selectedMethod){ alert('اختر وسيلة دفع'); return; }
+  if(!recipient){ alert('ادخل الحساب'); return; }
+  document.getElementById('processing').classList.add('active');
+  setTimeout(()=>{
+    document.getElementById('processing').classList.remove('active');
+    document.getElementById('paid').classList.add('active');
+    document.getElementById('paidText').innerHTML = 'Payment is successful<br>Sent to: '+recipient+'<br>'+selectedPack.desc+'<br>العملية تمت بنجاح';
+  }, 1800);
+});
+</script>
+</body>
+</html>
